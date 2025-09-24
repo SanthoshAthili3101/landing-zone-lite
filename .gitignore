@@ -1,0 +1,50 @@
+# Ignore Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Ignore crash logs
+crash.log
+crash.*.log
+
+# Ignore .terraform directories everywhere
+.terraform/
+**/.terraform/
+
+# Ignore Terraform plan files
+*.tfplan
+
+# Ignore local .terraformrc files
+.terraformrc
+terraform.rc
+
+# Ignore .tfvars files, which may contain secrets
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+
+# Ignore override and backup files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.bak
+*.tmp
+*.swp
+*.swo
+
+# Ignore editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Exclude provider binaries - these are often under .terraform/providers
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+
+# Lock files can be checked in or ignored based on team policy. Usually keep them.

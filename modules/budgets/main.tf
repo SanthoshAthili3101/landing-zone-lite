@@ -1,0 +1,26 @@
+resource "aws_budgets_budget" "monthly_budget" {
+  name        = "lz-${var.environment}-monthly-budget"
+  budget_type = "COST"
+  limit_amount = "1"
+  limit_unit  = "USD"
+  time_unit   = "MONTHLY"
+
+  cost_filter {
+    name   = "TagKeyValue"
+    values = ["Environment$${var.environment}"]
+  }
+
+  notification {
+    comparison_operator = "GREATER_THAN"
+    threshold           = 80
+    threshold_type      = "PERCENTAGE"
+
+    notification_type          = "FORECASTED"
+    subscriber_email_addresses = ["athilisanthosh@gmail.com"]
+  }
+}
+
+variable "environment" {
+  description = "Environment name"
+  type        = string
+}

@@ -1,0 +1,44 @@
+# Ignore everything by default
+*
+
+# Allow core Terraform code
+!*.tf
+!*.tfvars
+!*.tf.json
+!*.tfvars.json
+
+# Allow modules directory and all its contents
+!modules/
+!modules/**
+!envs/
+!envs/**
+!backend-setup/
+!backend-setup/**
+
+# Allow essential lock file
+!.terraform.lock.hcl
+
+# Allow required provider plugins (if using local executions or custom providers)
+!.terraform/providers/**
+
+# Do NOT upload state files
+*.tfstate
+*.tfstate.*
+
+# Ignore local .terraform folders except for providers (above)
+.terraform/
+*/.terraform/
+
+# Ignore temporary files and editor files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Ignore variables files that may contain secrets, unless needed for remote runs
+*.auto.tfvars
+*.auto.tfvars.json
+
+# Uncomment if you want to upload hidden files/folders starting with a dot
+#!.*
